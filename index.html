@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Görsel Programlama 1 - Vize Deneme Sınavı (Zor Seviye - 30 Soru)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        .question-block {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e1e8ed;
+            border-radius: 8px;
+            background-color: #fafbfc;
+        }
+        .question-text {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        .code-snippet {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            margin-bottom: 15px;
+            overflow-x: auto;
+            white-space: pre-wrap; /* Satır sonu koruması için eklendi */
+        }
+        .options {
+            list-style-type: none;
+            padding: 0;
+        }
+        .options li {
+            margin-bottom: 10px;
+        }
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 12px 15px;
+            background-color: #fff;
+            border: 2px solid #bdc3c7;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        .option-btn:hover {
+            border-color: #e74c3c;
+            background-color: #fdf2f1;
+        }
+        .option-btn:disabled {
+            cursor: not-allowed;
+            color: #7f8c8d;
+        }
+        .feedback {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+        .feedback.correct {
+            display: block;
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .feedback.incorrect {
+            display: block;
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .explanation {
+            margin-top: 10px;
+            font-size: 0.95em;
+            color: #444;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            padding-top: 10px;
+            font-weight: normal;
+        }
+        .btn-correct {
+            background-color: #2ecc71 !important;
+            border-color: #27ae60 !important;
+            color: white !important;
+        }
+        .btn-wrong {
+            background-color: #e74c3c !important;
+            border-color: #c0392b !important;
+            color: white !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Görsel Programlama 1 - Vize Deneme Sınavı (Zor Seviye)</h1>
+    <p style="text-align:center; margin-bottom:40px;"><em>Toplam 30 soru. İlk 20 soru temel-orta düzey kod okuma, son 10 soru ise "Edge Case" (kıyı köşe) durumları, mantıksal hataları ve Runtime (Çalışma Zamanı) davranışlarını hedeflemektedir.</em></p>
+
+    <div id="quiz-container">
+        </div>
+</div>
+
+<script>
+    const questions = [
+        // --- İLK 20 SORU (ÖNCEKİLER) ---
+        {
+            question: "1. Dört işlem hesap makinesi örneğinde, MessageBox içinde sonuçlar gösterilirken bölme işlemi için hangi format kullanılmıştır?",
+            code: "",
+            options: [
+                "A) MessageBox.Show(\"Bölüm: \" & bolum);",
+                "B) MessageBox.Show(\"Bölüm: \" + bolum.ToString());",
+                "C) MessageBox.Show(... + \"Bölüm: \" + bolum);",
+                "D) MessageBox.Show(... + \"\\nBölüm: \" + bolum);"
+            ],
+            correct: 2,
+            explanation: "Dersteki kodda MessageBox çıktısı şu şekildedir: MessageBox.Show(\"Toplam : \" + toplam + \"Fark : \" + fark + \"Çarpım : \" + carpim + \"Bölüm : \" + bolum ); . ToString() metodu kullanılmamış, doğrudan string birleştirme (+) yapılmıştır."
+        },
+        {
+            question: "2. Öğrenci not ortalaması hesaplama uygulamasında aşağıdaki tanımlamalar yapılmıştır. `(not1+not2)/2` işlemi sonucunda `ortalama` değişkenine atanacak değerin küsuratlı çıkması gereken durumlarda kod nasıl davranır? (Örn: not1=57, not2=82)",
+            code: "int not1, not2;\ndouble ortalama;\n...\nortalama = (not1+not2)/2;",
+            options: [
+                "A) 69.5 olarak hesaplanır ve listbox'a eklenir.",
+                "B) Tam sayı bölmesi yapıldığı için ondalık kısım atılır, 69.0 olarak atanır.",
+                "C) Kod derleme hatası verir, int değerler double'a atanamaz.",
+                "D) Program çalışma zamanı hatası (Runtime Error) verir."
+            ],
+            correct: 1,
+            explanation: "C#'ta iki tam sayı (int) bölündüğünde sonuç her zaman tam sayıdır (ondalık kısım atılır). 57+82=139. 139/2 işlemi matematikte 69.5 olsa da C#'ta int bölmesi olduğu için 69 olur. Sonrasında bu değer double olan ortalama değişkenine atanır (69.0). Küsurat kaybolur."
+        },
+        {
+            question: "3. Öğrenci otomasyonu vize/final örneğinde geçme kuralı kodu `if (sonuc > 59)` şeklindedir. Vizesi 40, Finali 65 olan bir öğrencinin durumu dersteki koda göre ne olur?",
+            code: "sonuc = vize * 3/10 + final * 7/10;",
+            options: [
+                "A) Sonuç 57.5 olur, 'Kaldı' yazar.",
+                "B) Sonuç 57 olur, 'Kaldı' yazar.",
+                "C) Sonuç 60 olur, 'Geçti' yazar.",
+                "D) Sonuç 59.5 olur, 'Geçti' yazar."
+            ],
+            correct: 1,
+            explanation: "Vize ağırlığı %30, Final %70'tir. Vize ve Final tamsayı (int) tanımlanıp, 3/10 (tamsayı bölmesi = 0) gibi riskli çarpımlar yerine doğru hesaplandığını varsaysak bile: 40*0.3=12, 65*0.7=45.5. Toplam 57.5 (Kaldı). Eğer int bölmesi gerçekleşirse (Örn: 40*3 = 120 / 10 = 12; 65*7 = 455 / 10 = 45), sonuç 57 olur. Her halükarda 59'u geçemez."
+        },
+        {
+            question: "4. Sinema otomasyonu kodlarında bilet (120), mısır (40), içecek (25) ve su (15) fiyatları sabit olarak koda gömülmüştür. Kasada toplam 375 TL ödeyen bir müşteri dersteki görselde hangi ürünlerden kaç adet almıştır?",
+            code: "kasatutar = bilet*120 + misir*40 + icecek*25 + su*15;",
+            options: [
+                "A) 2 Bilet, 1 Mısır, 2 İçecek, 3 Su",
+                "B) 2 Bilet, 2 Mısır, 1 İçecek, 2 Su",
+                "C) 3 Bilet, 0 Mısır, 0 İçecek, 1 Su",
+                "D) 1 Bilet, 4 Mısır, 3 İçecek, 1 Su"
+            ],
+            correct: 1,
+            explanation: "Görseldeki Sipariş ekranında: Bilet=2, Mısır=2, İçecek=1, Su=2 girilmiştir. Hesaplama: (2*120) + (2*40) + (1*25) + (2*15) = 240 + 80 + 25 + 30 = 375 TL."
+        },
+        {
+            question: "5. Tübitak Çocuk Dergisi indirim hesaplama kodunda mantıksal bir kurgu bulunmaktadır. Kullanıcı sisteme dergi adedi olarak '2' girerse, dersteki koda göre sistem nasıl bir işlem yapar?",
+            code: "if (Adet >= 3 && Adet <= 20) {\n    tutar = Adet*fiyat - Adet*fiyat*0.2;\n    ...\n} else {\n    tutar = Adet*fiyat - Adet*fiyat*0.4;\n    ...\n}",
+            options: [
+                "A) İndirim yapmaz, sadece 2*25 = 50 TL hesaplar.",
+                "B) Koşul sağlanmadığı için hata fırlatır.",
+                "C) Adet 3'ten küçük olduğu için else bloğuna girer ve %40 indirim yapar.",
+                "D) İlk if bloğuna girer ve %20 indirim yapar."
+            ],
+            correct: 2,
+            explanation: "Şart `Adet >= 3 && Adet <= 20` olarak verilmiş. Kullanıcı 1 veya 2 girerse bu şart sağlanmaz ve doğrudan `else` bloğuna düşer. `else` bloğunda ise %40 indirim kodu bulunmaktadır."
+        },
+        {
+            question: "6. Bilgi Yarışması (Kim Milyoner) uygulamasının başlangıcında (Form_Load) aşağıdaki nesnelerden hangisinin görünürlüğü (Visible) veya aktifliği (Enabled) FALSE yapılmamıştır?",
+            code: "",
+            options: [
+                "A) pictureBoxTrue",
+                "B) labelControl",
+                "C) btnDogru",
+                "D) richTextBox1"
+            ],
+            correct: 3,
+            explanation: "Form_Load metodu incelendiğinde pictureBoxTrue, pictureBoxFalse ve labelControl görünürlükleri false yapılmış, ayrıca Doğru/Yanlış cevap butonları pasif (Enabled=false) edilmiştir. Soruların gösterildiği richTextBox1 nesnesine müdahale edilmemiştir."
+        },
+        {
+            question: "7. Bilgi Yarışması uygulamasında 'btnSoru' butonuna basıldığında `soruNo` değişkeni artırılmaktadır. Bu butonun sonundaki koşul bloğu ne işe yaramaktadır?",
+            code: "if (soruNo == 5) {\n    MessageBox.Show(...);\n    btnDogru.Enabled = false;\n    ...\n    soruNo = 4;\n}",
+            options: [
+                "A) 5. soruya geçilmesini sağlar ve son soruyu gösterir.",
+                "B) Tüm sorular bittiğinde butonları kilitler ve sayaç taşmasını (soruNo=4 atayarak) engeller.",
+                "C) Kullanıcı yanlış cevap verdiğinde oyunu bitirir.",
+                "D) 4. soruyu tekrar ekrana getirip döngüye sokar."
+            ],
+            correct: 1,
+            explanation: "soruNo 5 olduğunda soruların bittiğini belirten MessageBox çıkar, cevaplama ve 'Sonraki Soru' butonları pasif edilir. Kodun devamında hataya düşmemesi için soruNo 4'te sabit bırakılır."
+        },
+        {
+            question: "8. Bilgi Yarışması uygulamasında kullanıcının verdiği cevabın doğruluğu nasıl kontrol edilmektedir?",
+            code: "",
+            options: [
+                "A) Kod içine if (cevap == \"Doğru\") şeklinde statik metinler gömülmüştür.",
+                "B) Her soru için ayrı bir kontrol metodu yazılmıştır.",
+                "C) Form üzerinde gizlenmiş bir label (labelControl) içindeki metin ile tıklanan butonun metni karşılaştırılmıştır.",
+                "D) Veritabanından gelen id kontrol edilmiştir."
+            ],
+            correct: 2,
+            explanation: "Soru butonu tıklandığında sorunun doğru cevabı form üzerinde gizli tutulan `labelControl.Text` içine yazdırılır. Cevap butonuna tıklandığında `if (btnYanlis.Text == labelControl.Text)` şeklinde karşılaştırma yapılarak doğruluk kontrol edilir."
+        },
+        {
+            question: "9. Bölenleri Bulma uygulamasında, kullanıcı metin kutusuna '10' yazıp Bul butonuna basarsa ListBox'a sırasıyla hangi sayılar eklenir?",
+            code: "for (int i=2; i <= sayi; i++) {\n    if(sayi % i == 0) {\n        listBox1.Items.Add(i);\n    }\n}",
+            options: [
+                "A) 1, 2, 5, 10",
+                "B) 2, 5, 10",
+                "C) 1, 2, 5",
+                "D) 2, 5"
+            ],
+            correct: 1,
+            explanation: "for döngüsü `int i=2;` olarak başlatılmıştır. Bu nedenle sayı 1'e tam bölünse bile döngü 2'den başladığı için 1 sayısı ListBox'a eklenmez. 2, 5 ve 10 eklenir."
+        },
+        {
+            question: "10. Timer ile Arkaplan Rengi değiştirme uygulamasında Timer her tetiklendiğinde sayaç artmaktadır. Sayaç 11 olduğunda Form'un arkaplan rengi nedir?",
+            code: "if (sayac == 5) { this.BackColor = Color.Yellow; }\nif (sayac == 10) { this.BackColor = Color.Blue; sayac = 0; }",
+            options: [
+                "A) Mavi (Blue)",
+                "B) Sarı (Yellow)",
+                "C) Kırmızı (Red)",
+                "D) Beyaz (Standart)"
+            ],
+            correct: 0,
+            explanation: "Sayaç 10 olduğunda renk Blue olur ve sayaç sıfırlanır. Timer bir sonraki çalışmasında sayaç 1 olur. 1, 2, 3 ve 4 durumlarında renk değiştiren bir komut olmadığı için form MAVİ (Blue) olarak kalmaya devam eder."
+        },
+        {
+            question: "11. Saat (Dijital Kronometre) uygulamasında saniye değişkeni 60 olduğunda aşağıdaki blok çalışır. Bu blokta unutulan (mantıksal hata oluşturan) kod parçası nedir?",
+            code: "if (saniye == 60) {\n    dakika++;\n    label2.Text = dakika.ToString();\n    saniye = 0;\n    label1.Text = saniye.ToString();\n    if (dakika == 60) {\n        saat++;\n    }\n}",
+            options: [
+                "A) saati label'a yazdıran kod eksiktir.",
+                "B) dakika 60 olduğunda dakikayı sıfırlayan kod (dakika=0;) eksiktir.",
+                "C) saniye 60 olmadan if'e girmesi engellenmemiştir.",
+                "D) saniye sıfırlanırken label1'e yazdırılmamıştır."
+            ],
+            correct: 1,
+            explanation: "`if (dakika == 60) { saat++; }` komutu vardır ancak bu blok içerisinde `dakika = 0;` komutu unutulmuştur. Saat 1 artar ancak dakika 60 olarak kalır ve artmaya devam eder."
+        },
+        {
+            question: "12. Öğrenci otomasyonu vize final uygulaması kod parçacığında TextBox'tan veriler çekilirken hangi tip çevrimi kullanılmıştır?",
+            code: "",
+            options: [
+                "A) double.Parse()",
+                "B) Convert.ToDouble()",
+                "C) Convert.ToInt32()",
+                "D) Convert.ToInt16()"
+            ],
+            correct: 3,
+            explanation: "`vize = Convert.ToInt16(textBoxVize.Text);` kullanıldığı için Int16 (short) dönüşümü yapılmıştır."
+        },
+        {
+            question: "13. Sinema otomasyonu kod bloklarında 'buttonHesapla_Click' olayının içerisindeki yerel alanda hangi değişkenin tanımlaması eksiktir?",
+            code: "int bilet, misir, icecek, su;\n...\nkasatutar = bilet*120 + misir*40 + ...",
+            options: [
+                "A) bilet",
+                "B) icecek",
+                "C) kasatutar",
+                "D) misir"
+            ],
+            correct: 2,
+            explanation: "`int bilet, misir, icecek, su;` tanımlanmış ancak formülde kullanılan `kasatutar` değişkeni tanımlanmamıştır."
+        },
+        {
+            question: "14. Bilgi yarışmasında (Kim Milyoner) Doğru/Yanlış butonlarına tıklandığında ekrandaki hangi nesnelerin görünürlüğü aktif/pasif edilir?",
+            code: "",
+            options: [
+                "A) Form'un arka plan rengi değiştirilir.",
+                "B) Sadece MessageBox ile uyarı verilir.",
+                "C) pictureBoxTrue ve pictureBoxFalse nesnelerinin Visible özellikleri değiştirilir.",
+                "D) Butonların Text özellikleri değişir."
+            ],
+            correct: 2,
+            explanation: "Gizli labelControl ile eşleşme yapılır. Doğruysa `pictureBoxTrue.Visible = true; pictureBoxFalse.Visible = false;` kodu çalışarak ekrana yeşil tik görseli getirilir."
+        },
+        {
+            question: "15. ComboBox'a şehir ekleme örneğinde, veri eklemek için hangi C# komutu kullanılmıştır?",
+            code: "",
+            options: [
+                "A) comboBoxSehir.Text = textBoxSehir.Text;",
+                "B) comboBoxSehir.Items.Add(textBoxSehir.Text);",
+                "C) comboBoxSehir.Insert(textBoxSehir.Text);",
+                "D) comboBoxSehir.Items = textBoxSehir.Text;"
+            ],
+            correct: 1,
+            explanation: "Koleksiyon tutan nesnelere eleman eklemek için `.Items.Add()` metodu kullanılır."
+        },
+        {
+            question: "16. Dört İşlem Hesap Makinesinde iki adet metin kutusundan sayılar alınmıştır. `sayi1` değişkeni için HANGİ çevirim komutu kullanılmıştır?",
+            code: "",
+            options: [
+                "A) Convert.ToInt16",
+                "B) Convert.ToInt32",
+                "C) int.Parse",
+                "D) ToString"
+            ],
+            correct: 0,
+            explanation: "Kare alma örneğinde ToInt32 kullanılırken, Dört işlem (sayi1, sayi2) örneğinde `sayi1 = Convert.ToInt16(...)` kullanılmıştır."
+        },
+        {
+            question: "17. Tübitak Çocuk dergisi hesaplamasında indirim uygulanırken matematiksel işlem sırası nasıl kurgulanmıştır?",
+            code: "tutar = Adet*fiyat - Adet*fiyat*0.2;",
+            options: [
+                "A) Sadece indirim miktarı hesaplanıp yazdırılmıştır.",
+                "B) Önce Toplam Tutar bulunup daha sonra (Toplam Tutar * Indirim Orani) çıkarılmıştır.",
+                "C) Fiyat üzerinden indirim yapılıp adet ile çarpılmıştır.",
+                "D) Toplam fiyata indirim eklenmiştir."
+            ],
+            correct: 1,
+            explanation: "Önce normal toplam tutar (Adet*fiyat) bulunur, ardından indirim tutarı (Adet*fiyat*0.2) hesaplanır ve toplamdan çıkarılır."
+        },
+        {
+            question: "18. C#'ta olay (Event) tanımlamalarında buton tıklanma olayı için standart olarak hangi yapı görülmektedir?",
+            code: "",
+            options: [
+                "A) public void button_Click()",
+                "B) private void button1_Click(object sender, EventArgs e)",
+                "C) protected void button1_Click(Event e)",
+                "D) private int button1_Click(object sender)"
+            ],
+            correct: 1,
+            explanation: "Windows Forms projelerinde buton tıklama (Click) olayları Visual Studio tarafından `private void buttonIsmi_Click(object sender, EventArgs e)` şeklinde oluşturulur."
+        },
+        {
+            question: "19. Saat (Kronometre) uygulamasında Saat, Dakika ve Saniye değişkenleri nerede tanımlanmıştır?",
+            code: "",
+            options: [
+                "A) timer1_Tick metodunun içerisinde.",
+                "B) Form_Load metodunun içerisinde.",
+                "C) Tüm metotların dışında, Form class'ının hemen altında (Global seviyede).",
+                "D) Form_Closing olayında."
+            ],
+            correct: 2,
+            explanation: "Sayaç değişkenleri her Timer tetiklemesinde sıfırlanmasın diye Timer Tick metodunun dışında, class seviyesinde (global olarak) tanımlanır."
+        },
+        {
+            question: "20. Bilgi yarışması uygulamasında 4. Soru koşulu blokları çalıştığında programın son durumu neyi tetikler?",
+            code: "if (soruNo == 4) {\n    richTextBox1.Text = \"Mainboard makes arithmetic and logical processing.\\r\\n\";\n    labelControl.Text = \"Yanlış\";\n}",
+            options: [
+                "A) 4. soruyu ekrana yazar ve cevap olarak gizli label'a 'Yanlış' yazar.",
+                "B) Programı sonlandırır.",
+                "C) Yarışmayı baştan başlatır.",
+                "D) MessageBox ile sonucu gösterir."
+            ],
+            correct: 0,
+            explanation: "Ekrana sorunun metni yazılır ve bu sorunun beklenen cevabı olan 'Yanlış' değeri kontrol işlemi için gizli olan labelControl nesnesine aktarılır."
+        },
+
+        // --- YENİ EKLENEN 10 ZORLAYICI SORU ---
+        {
+            question: "21. HATA YÖNETİMİ: Öğrenci not hesaplama uygulamasında `vize = Convert.ToInt16(textBoxVize.Text);` komutu kullanılmıştır. Kullanıcı metin kutusunu boş bırakıp 'Hesapla' butonuna basarsa ne olur?",
+            code: "vize = Convert.ToInt16(textBoxVize.Text);",
+            options: [
+                "A) vize değişkenine otomatik olarak 0 atanır ve hesaplama hatasız devam eder.",
+                "B) Program çalışma zamanı hatası (FormatException) fırlatır ve çöker.",
+                "C) Metin kutusuna varsayılan olarak '0' yazdırılır.",
+                "D) Derleyici hatası (Compiler Error) verir, kod hiç derlenmez."
+            ],
+            correct: 1,
+            explanation: "C#'ta Convert.ToInt16() metodu içine boş bir string (\"\") veya geçersiz bir karakter girdiğinde çeviremeyeceği için FormatException (Çalışma zamanı hatası) fırlatır. Dersteki kodlarda 'try-catch' bloğu kullanılmadığı için program direkt olarak çökecektir."
+        },
+        {
+            question: "22. MANTIKSAL HATALAR: Bölenleri Bulma uygulamasındaki for döngüsünü hatırlayınız. Kullanıcı metin kutusuna '-5' (negatif beş) yazarsa program nasıl davranır?",
+            code: "int sayi = Convert.ToInt32(textBox1.Text);\nfor (int i=2; i <= sayi; i++) {\n    if(sayi % i == 0) {\n        listBox1.Items.Add(i);\n    }\n}",
+            options: [
+                "A) Sonsuz döngüye girer.",
+                "B) ListBox'a -5, -1, 1, 5 değerlerini ekler.",
+                "C) Döngü hiç çalışmaz ve ListBox boş kalır.",
+                "D) -5'in mutlak değerini alıp 2 ve 5'i ekler."
+            ],
+            correct: 2,
+            explanation: "Döngünün başlangıç koşulu `int i=2` ve devam koşulu `i <= sayi` şeklindedir. Kullanıcı -5 girdiğinde `2 <= -5` koşulu en baştan False (Yanlış) döneceği için döngünün içine hiçbir zaman girilmez ve işlem yapılmaz."
+        },
+        {
+            question: "23. STRING BİRLEŞTİRME: Dört İşlem hesap makinesi uygulamasında MessageBox çıktısına yakından bakalım. Eğer Toplam=15, Fark=5, Çarpım=50 ve Bölüm=2 ise, ekranda beliren mesaj KESİN olarak aşağıdakilerden hangisidir?",
+            code: "MessageBox.Show(\"Toplam : \" + toplam + \"Fark : \" + fark + \"Çarpım : \" + carpim + \"Bölüm : \" + bolum);",
+            options: [
+                "A) Toplam : 15\\nFark : 5\\nÇarpım : 50\\nBölüm : 2",
+                "B) Toplam : 15 Fark : 5 Çarpım : 50 Bölüm : 2",
+                "C) Toplam : 15Fark : 5Çarpım : 50Bölüm : 2",
+                "D) Toplam:15 Fark:5 Çarpım:50 Bölüm:2"
+            ],
+            correct: 2,
+            explanation: "Kod bloğunda `\"Toplam : \" + toplam` yazılmıştır, ancak `toplam` değişkeninden SONRA eklenecek olan `\"Fark : \"` kelimesinin öncesinde bir boşluk veya alt satıra geçme (\\n) karakteri konmamıştır. Bu nedenle değişken değeri ile bir sonraki metin bitişik yazılır (Örn: 15Fark)."
+        },
+        {
+            question: "24. KONTROL MANTIĞI: Öğrenci not hesaplamasında geçme koşulu `if(sonuc > 59)` şeklindedir. Sonucun vize(%30) ve final(%70) double olarak tam hesaplandığını varsayalım. Vizeden tam puan (100) alan bir öğrencinin dersten geçebilmesi için Finalden alması gereken MİNİMUM tamsayı notu kaçtır?",
+            code: "double sonuc = vize * 0.3 + final * 0.7;\nif (sonuc > 59) {\n    listBox1.Items.Add(\"Geçti\");\n}",
+            options: [
+                "A) 41",
+                "B) 42",
+                "C) 43",
+                "D) 50"
+            ],
+            correct: 1,
+            explanation: "Vize 100 ise 100*0.3 = 30 puan cepte. Sonucun > 59 olması için sonucun en az 59.0001 (veya pratikte 59'u aşan bir değer) olması lazım. Finalin katkısı > 29 olmalı. 29 / 0.7 = 41.42 yapar. Final notu tamsayı olacağına göre öğrenci en az 42 almalıdır. (30 + (42*0.7) = 30 + 29.4 = 59.4. 59.4 > 59 şartını sağlar ve Geçti yazar. 41 alsaydı 58.7 olur ve kalırdı)."
+        },
+        {
+            question: "25. GÖRÜNÜM & İŞLEV: Bilgi Yarışması (Kim Milyoner) uygulamasında bir butonu devre dışı bırakmak için `btnDogru.Enabled = false;` kullanılmış, resmi gizlemek için ise `pictureBoxTrue.Visible = false;` kullanılmıştır. `Enabled = false` olan bir butonun ekrandaki durumu nedir?",
+            code: "btnDogru.Enabled = false;",
+            options: [
+                "A) Buton tamamen ekrandan kaybolur, yeri boş kalır.",
+                "B) Buton görünür ancak soluk (gri) renge bürünür ve tıklanamaz hale gelir.",
+                "C) Buton tıklanabilir fakat tıklandığında içindeki kodlar çalışmaz.",
+                "D) Buton normal görünür ancak üzerine gelindiğinde fare imleci kaybolur."
+            ],
+            correct: 1,
+            explanation: "C# Windows Forms uygulamasında `Visible = false` nesneyi ekrandan tamamen silerken (gizlerken), `Enabled = false` nesneyi sadece pasifleştirir. Buton ekranda soluk (genellikle grileşmiş) bir şekilde görünmeye devam eder ancak kullanıcı tıklayamaz."
+        },
+        {
+            question: "26. MANTIKSAL HATALAR BÖLÜM 2: Tübitak Çocuk Dergisi indirim uygulamasındaki koşul bloğunu tekrar inceleyelim. Kullanıcı yanlışlıkla metin kutusuna '-5' (negatif beş) girerse ne olur?",
+            code: "if (Adet >= 3 && Adet <= 20) {\n    tutar = Adet*fiyat - Adet*fiyat*0.2;\n} else {\n    tutar = Adet*fiyat - Adet*fiyat*0.4;\n}",
+            options: [
+                "A) Try-catch olmadığı için program hata fırlatıp kapanır.",
+                "B) Hiçbir işlem yapmaz, tutar 0 olarak kalır.",
+                "C) else bloğuna girer ve 'tutar' değişkeni negatif bir değer olarak hesaplanır.",
+                "D) Adet negatif olamayacağı için C# otomatik olarak onu 0 kabul eder."
+            ],
+            correct: 2,
+            explanation: "Girilen -5 değeri `Adet >= 3 && Adet <= 20` koşulunu sağlamaz. Bu yüzden doğrudan `else` bloğuna geçer. Matematiksel olarak (-5 * fiyat) - (-5 * fiyat * 0.4) işlemi yapılarak kullanıcının borcu negatif (yani alacaklı gibi) bir değer olarak hesaplanır ve ekrana yazılır."
+        },
+        {
+            question: "27. KOD TAKİBİ: Bilgi Yarışmasında 'Sonraki Soru' (btnSoru) butonuna basıldığında soru numarası artıyor ve yeni soru richTextBox1'e yazılıyor. Ancak dersteki kodda bir ÖNCEKİ sorudan kalan `pictureBoxTrue.Visible = true;` (yeşil tik) durumunu sıfırlayan bir kod görünmemektedir. Eğer bu kod gerçekten yazılmadıysa sonuç ne olur?",
+            code: "private void btnSoru_Click(object sender, EventArgs e) {\n    soruNo++;\n    label1.Text = soruNo.ToString();\n    if(soruNo == 2) { richTextBox1.Text = \"...\"; ... }\n}",
+            options: [
+                "A) Yeni soruya geçildiğinde ekranda yeşil tik veya kırmızı çarpı görünmeye devam eder.",
+                "B) C#, buton click event'i sonunda tüm picturebox'ları otomatik sıfırlar.",
+                "C) Form yenilendiği için picturebox'lar başlangıç durumuna (gizli) döner.",
+                "D) Hata verir çünkü aynı picturebox ikinci kez çağrılamaz."
+            ],
+            correct: 0,
+            explanation: "Windows Forms olay güdümlü (event-driven) çalışır. Siz bir nesnenin `Visible` özelliğini kodla `false` yapmadığınız sürece o nesne ekranda öylece kalır. Kullanıcı bir önceki soruyu doğru bilip yeşil tiki çıkardıysa, 'Sonraki Soru' butonunda bu tiki gizleyen (`pictureBoxTrue.Visible = false`) bir komut yoksa, ikinci soruyu çözerken de yeşil tik ekranda asılı kalır."
+        },
+        {
+            question: "28. ZAMANLAYICI MANTIĞI: Form arkaplanını değiştiren Timer uygulamasında Timer'ın `Interval` değeri `1000` (1 saniye) olarak ayarlanmıştır. Sayacın başlangıç değeri `int sayac = 0;` dır. Program çalıştırılıp Timer başlatıldıktan TAM OLARAK kaç saniye sonra Form'un arkaplanı İLK DEFA Mavi (Blue) olur?",
+            code: "sayac++;\nif (sayac == 5) { this.BackColor = Color.Yellow; }\nif (sayac == 10) { this.BackColor = Color.Blue; sayac = 0; }",
+            options: [
+                "A) 5 saniye",
+                "B) 9 saniye",
+                "C) 10 saniye",
+                "D) 11 saniye"
+            ],
+            correct: 2,
+            explanation: "Timer her saniyede bir (Interval=1000) çalışır. İlk saniyede sayaç 1 olur. 5. saniyede sayaç 5 olur ve Sarıya döner. 10. saniyede sayaç 10 olur ve koşul sağlandığı için arkaplan Mavi (Blue) olur."
+        },
+        {
+            question: "29. KONTROL AKIŞI: Bölenleri Bulma uygulamasında, kullanıcı sadece `2` rakamını girip Bul butonuna basarsa ListBox'a hangi elemanlar eklenir?",
+            code: "int sayi = Convert.ToInt32(textBox1.Text);\nfor (int i=2; i <= sayi; i++) {\n    if(sayi % i == 0) {\n        listBox1.Items.Add(i);\n    }\n}",
+            options: [
+                "A) Hiçbir şey eklenmez.",
+                "B) Sadece 1 eklenir.",
+                "C) Sadece 2 eklenir.",
+                "D) Sonsuz döngüye girer."
+            ],
+            correct: 2,
+            explanation: "Döngü `i=2`'den başlar ve `i <= sayi` (yani `2 <= 2`) koşulu Doğru (True) döndüğü için döngüye 1 kez girer. 2'nin 2'ye bölümünden kalan 0 olduğu için (`2 % 2 == 0`) ListBox'a 2 sayısı eklenir. Sonraki adımda i 3 olur, döngü koşulu sağlamaz ve biter."
+        },
+        {
+            question: "30. OPERATÖRLER: C# dilinde (ve Bölenleri Bulma dersteki uygulamasında kullanılan) `%` operatörünün işlevi tam olarak nedir?",
+            code: "if (sayi % i == 0)",
+            options: [
+                "A) Bir sayının yüzdesini alır.",
+                "B) Tam sayı bölmesi yapar ve bölümü verir.",
+                "C) Modül (Mod) alma işlemidir, bir sayının diğerine bölümünden KALANI verir.",
+                "D) İki sayının ortalamasını alır."
+            ],
+            correct: 2,
+            explanation: "Programlama dillerinde `%` operatörü Modulus (Mod) operatörüdür. Solundaki sayının sağındaki sayıya bölümünden geriye kalan değeri hesaplar. Kalan 0 ise, sayı diğerine tam bölünüyor demektir."
+        }
+    ];
+
+    const quizContainer = document.getElementById('quiz-container');
+
+    questions.forEach((q, index) => {
+        const questionBlock = document.createElement('div');
+        questionBlock.className = 'question-block';
+        
+        // Kodu daha düzgün göstermek için formatlama
+        let codeHtml = q.code ? `<div class="code-snippet">${q.code}</div>` : '';
+        
+        let optionsHtml = '<ul class="options">';
+        q.options.forEach((opt, optIndex) => {
+            optionsHtml += `
+                <li>
+                    <button class="option-btn" id="btn-${index}-${optIndex}" onclick="checkAnswer(${index}, ${optIndex})">${opt}</button>
+                </li>
+            `;
+        });
+        optionsHtml += '</ul>';
+
+        const feedbackHtml = `<div class="feedback" id="feedback-${index}">
+                                <strong>Açıklama:</strong> <div class="explanation">${q.explanation}</div>
+                              </div>`;
+
+        questionBlock.innerHTML = `
+            <div class="question-text">${q.question}</div>
+            ${codeHtml}
+            ${optionsHtml}
+            ${feedbackHtml}
+        `;
+        quizContainer.appendChild(questionBlock);
+    });
+
+    function checkAnswer(questionIndex, selectedOptionIndex) {
+        const question = questions[questionIndex];
+        const correctIndex = question.correct;
+        const feedbackDiv = document.getElementById(`feedback-${questionIndex}`);
+        
+        // Disable all buttons for this question
+        for(let i=0; i<4; i++){
+            const btn = document.getElementById(`btn-${questionIndex}-${i}`);
+            btn.disabled = true;
+            if(i === correctIndex) {
+                btn.classList.add('btn-correct'); // Doğru cevabı her zaman yeşil yap
+            }
+        }
+
+        const selectedBtn = document.getElementById(`btn-${questionIndex}-${selectedOptionIndex}`);
+        
+        if (selectedOptionIndex === correctIndex) {
+            feedbackDiv.className = 'feedback correct';
+            feedbackDiv.innerHTML = `<b>Tebrikler, Doğru Cevap!</b><br><div class="explanation">${question.explanation}</div>`;
+        } else {
+            selectedBtn.classList.add('btn-wrong'); // Yanlış seçileni kırmızı yap
+            feedbackDiv.className = 'feedback incorrect';
+            feedbackDiv.innerHTML = `<b>Yanlış Cevap.</b> Doğru seçenek: <b>${String.fromCharCode(65 + correctIndex)}</b><br><div class="explanation">${question.explanation}</div>`;
+        }
+    }
+</script>
+
+</body>
+</html>
